@@ -1,5 +1,4 @@
 #include <chrono>
-#include <iostream>
 #include <print>
 #include <string>
 #include <vector>
@@ -38,13 +37,13 @@ int main(int argc, char* argv[]) {
   // SOLVE PART 1
   // ----------------------------------------------------------------------
   std::println("--- Solving Part 1 ---");
-  auto start1 = std::chrono::high_resolution_clock::now();
+  auto start1 {std::chrono::high_resolution_clock::now()};
 
-  long long answer1 = solve_part1(input_lines);
+  long long answer1 {solve_part1(input_lines)};
 
-  auto end1 = std::chrono::high_resolution_clock::now();
-  auto duration1 =
-      std::chrono::duration_cast<std::chrono::milliseconds>(end1 - start1);
+  auto end1 {std::chrono::high_resolution_clock::now()};
+  auto duration1 {
+      std::chrono::duration_cast<std::chrono::milliseconds>(end1 - start1)};
 
   std::println("Part 1 Answer: {}", answer1);
   std::println("Time taken: {}ms", duration1.count());
@@ -55,13 +54,13 @@ int main(int argc, char* argv[]) {
   // SOLVE PART 2
   // ----------------------------------------------------------------------
   std::println("--- Solving Part 2 ---");
-  auto start2 = std::chrono::high_resolution_clock::now();
+  auto start2 {std::chrono::high_resolution_clock::now()};
 
-  long long answer2 = solve_part2(input_lines);
+  long long answer2 {solve_part2(input_lines)};
 
-  auto end2 = std::chrono::high_resolution_clock::now();
-  auto duration2 =
-      std::chrono::duration_cast<std::chrono::milliseconds>(end2 - start2);
+  auto end2 {std::chrono::high_resolution_clock::now()};
+  auto duration2 {
+      std::chrono::duration_cast<std::chrono::milliseconds>(end2 - start2)};
 
   std::println("Part 2 Answer: {}", answer2);
   std::println("Time taken: {}ms", duration2.count());
