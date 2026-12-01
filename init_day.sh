@@ -18,13 +18,17 @@ mkdir -p "$DAY_FOLDER"
 cp templates/main_template.cpp "$DAY_FOLDER/main.cpp"
 
 # Replace 'dayN.txt' placeholder with the correct day number
-sed -i "s/dayN/day$DAY_NUM/g" "$DAY_FOLDER/main.cpp" 
+sed -i "s/dayN/day$DAY_NUM/g" "$DAY_FOLDER/main.cpp"
+
+# Update 'problem_days' in root meson.build automatically
+grep -q "'day$DAY_NUM'" meson.build || \
+  sed -i "/^problem_days = /s/\]$/, 'day$DAY_NUM']/" meson.build
 
 # Create the required meson.build file
 cat << EOF > "$DAY_FOLDER/meson.build"
 exe_day = executable(
     'day$DAY_NUM',
-    'main.cpp', 
+    'main.cpp',
     dependencies: [utils_dep],
 )
 
@@ -35,4 +39,4 @@ test(
 )
 EOF
 
-echo "Setup complete. Remember to update the 'problem_days' list in your root meson.build!"
+echo "Setup complete. Start solving the problem in $DAY_FOLDER"
